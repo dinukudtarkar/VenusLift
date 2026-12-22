@@ -1,17 +1,42 @@
-import React from 'react';
-import type { CSSProperties } from 'react';
-import './Hero.css';
+import React from "react";
+import type { CSSProperties } from "react";
+import "./Hero.css";
 
 const PARTICLES = [
-  { left: '12%', size: 4, duration: 14, delay: 0 },
-  { left: '28%', size: 3, duration: 18, delay: 3 },
-  { left: '46%', size: 5, duration: 16, delay: 6 },
-  { left: '63%', size: 3, duration: 20, delay: 2 },
-  { left: '78%', size: 4, duration: 15, delay: 8 },
-  { left: '90%', size: 3, duration: 19, delay: 5 },
+  { left: "12%", size: 4, duration: 14, delay: 0 },
+  { left: "28%", size: 3, duration: 18, delay: 3 },
+  { left: "46%", size: 5, duration: 16, delay: 6 },
+  { left: "63%", size: 3, duration: 20, delay: 2 },
+  { left: "78%", size: 4, duration: 15, delay: 8 },
+  { left: "90%", size: 3, duration: 19, delay: 5 },
 ];
 
 const Hero: React.FC = () => {
+  const handleNavigation = (
+    event: React.MouseEvent<HTMLButtonElement>,
+    id: string,
+  ) => {
+    scrollToSection(event, id);
+  };
+
+  const scrollToSection = (
+    event: React.MouseEvent<HTMLButtonElement>,
+    id: string,
+  ) => {
+    event.preventDefault();
+
+    const section = document.getElementById(id);
+
+    if (section) {
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+
+      window.history.replaceState(null, "", `#${id}`);
+    }
+  };
+
   return (
     <section className="hero-section" aria-labelledby="hero-heading">
       {/* Background image (slow Ken Burns zoom) */}
@@ -48,14 +73,20 @@ const Hero: React.FC = () => {
         <h3 className="hero-subtitle">ELEVATING SAFETY</h3>
         <h1 className="hero-title" id="hero-heading">
           <span className="text-white hero-title-line">DELIVERING</span> <br />
-          <span className="text-gold hero-title-line hero-title-line-2">TRUST</span>
+          <span className="text-gold hero-title-line hero-title-line-2">
+            TRUST
+          </span>
         </h1>
         <div className="hero-divider"></div>
         <p className="hero-description">
-          Venus Lift provides a complete range of elevator solutions with superior quality,
-          advanced technology and unmatched safety.
+          Venus Lift provides a complete range of elevator solutions with
+          superior quality, advanced technology and unmatched safety.
         </p>
-        <button className="hero-btn" type="button">
+        <button
+          className="hero-btn"
+          type="button"
+          onClick={(event) => handleNavigation(event, "services")}
+        >
           <span className="hero-btn-text">EXPLORE MORE</span>
           <svg
             className="arrow-icon"

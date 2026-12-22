@@ -1,6 +1,6 @@
 import React from "react";
 import "../assets/styles/About.css";
-import liftImage  from "../assets/images/lift_image2.png";
+import liftImage from "../assets/images/lift_image2.png";
 
 const stats = [
   { value: "500+", label: "Projects Completed" },
@@ -10,6 +10,31 @@ const stats = [
 ];
 
 const AboutUs: React.FC = () => {
+  const handleNavigation = (
+    event: React.MouseEvent<HTMLButtonElement>,
+    id: string,
+  ) => {
+    scrollToSection(event, id);
+  };
+
+  const scrollToSection = (
+    event: React.MouseEvent<HTMLButtonElement>,
+    id: string,
+  ) => {
+    event.preventDefault();
+
+    const section = document.getElementById(id);
+
+    if (section) {
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+
+      window.history.replaceState(null, "", `#${id}`);
+    }
+  };
+
   return (
     <section className="about-section" id="about">
       <div className="about-container">
@@ -39,10 +64,13 @@ const AboutUs: React.FC = () => {
               of experienced professionals works closely with clients to
               understand their specific needs and provide customized elevator
               solutions that are efficient, comfortable, durable, and
-              cost-effective.  
+              cost-effective.
             </p>
 
-            <button className="about-btn">
+            <button
+              className="about-btn"
+              onClick={(event) => handleNavigation(event, "services")}
+            >
               Know More <span className="about-btn-arrow">→</span>
             </button>
           </div>

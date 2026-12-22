@@ -193,6 +193,16 @@ const Navbar: React.FC = () => {
                 Services
               </a>
             </li>
+            <li>
+              <a
+                href="#advanced-features"
+                className="nav-link"
+                // onClick={(event) => handleNavigation(event, "services")}
+                onClick={(event) => handleNavigation(event, "advanced-features")}
+              >
+                Advance Features
+              </a>
+            </li>
 
             <li>
               <a

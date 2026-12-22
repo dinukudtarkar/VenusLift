@@ -139,7 +139,7 @@
   word-wrap: break-word;
   max-width: 100%;
   font-size: clamp(2.25rem, 8vw, 4.5rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: 0.02em;
   margin: 0 0 1rem;

@@ -334,3 +334,12 @@
         transform: none;
     }
 }
+
+.about-btn {
+    text-decoration: none;
+}
+
+.about-btn-icon {
+    width: 18px;
+    height: 18px;
+}

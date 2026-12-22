@@ -2,21 +2,22 @@ import React from 'react';
 import '../../assets/styles/FloatingCallButton.css';
 
 const FloatingCallButton: React.FC = () => {
-  // Replace this with your actual business phone number.
+  // Replace with your actual business phone number.
   const phoneNumber = '+917620638530';
+  const displayNumber = '+91 76206 38530';
 
   return (
     <a
       href={`tel:${phoneNumber}`}
       className="floating-call-button"
-      aria-label="Call Venus Lifts"
+      aria-label={`Call Venus Lifts at ${displayNumber}`}
       title="Call Venus Lifts"
     >
       <span className="floating-call-icon" aria-hidden="true">
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="25"
-          height="25"
+          width="22"
+          height="22"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -29,8 +30,11 @@ const FloatingCallButton: React.FC = () => {
       </span>
 
       <span className="floating-call-text">
-        <span className="floating-call-label">NEED HELP?</span>
-        <span className="floating-call-title">Call Now</span>
+        <span className="floating-call-label">
+          <span className="floating-call-dot" />
+          24/7 Lift Support
+        </span>
+        <span className="floating-call-title">{displayNumber}</span>
       </span>
     </a>
   );
