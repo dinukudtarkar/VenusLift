@@ -17,7 +17,7 @@ const GearElevators: React.FC<GearElevatorsProps> = ({
           <div className="gear-elevator-image-wrapper">
             <img
               src={image}
-              alt="Venus Lifts geared elevator structure"
+              alt="Venus Lift geared elevator structure"
               className="gear-elevator-image"
             />
 
@@ -37,7 +37,7 @@ const GearElevators: React.FC<GearElevatorsProps> = ({
         <div className="gear-elevator-content">
           <div className="gear-elevator-eyebrow">
             <span />
-            VENUS LIFTS
+            Venus Lift
           </div>
 
           <h2 className="gear-elevator-title">

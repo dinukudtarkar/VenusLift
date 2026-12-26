@@ -14,7 +14,7 @@ const responsibilityGroups: ResponsibilityGroup[] = [
     title: "Drawings & Site Preparation",
     description: "Initial arrangements required before installation.",
     items: [
-      "Provide the necessary building drawings, site dimensions, and technical details required by Venus Lifts before installation begins.",
+      "Provide the necessary building drawings, site dimensions, and technical details required by Venus Lift before installation begins.",
       "Ensure that the elevator shaft, pit, and machine room are constructed according to the approved drawings and specifications supplied for the project.",
       "Provide suitable projections and structural supports at each elevator entrance to ensure proper installation and anchoring of the landing sills.",
       "Ensure that the elevator shaft structure can safely withstand the loads and forces specified for the elevator installation.",
@@ -30,7 +30,7 @@ const responsibilityGroups: ResponsibilityGroup[] = [
       "Provide a suitable staircase with handrails for access to the machine room wherever required by the approved design.",
       "Provide the required overhead lifting beam, machine support steel sections, and shaft divider supports in accordance with the approved structural drawings.",
       "Ensure that the elevator shaft, pit, and machine room remain free from water seepage and moisture that could affect elevator equipment.",
-      "Provide the required templates, template supports, and other installation aids as specified by Venus Lifts.",
+      "Provide the required templates, template supports, and other installation aids as specified by Venus Lift.",
     ],
   },
   {
@@ -40,7 +40,7 @@ const responsibilityGroups: ResponsibilityGroup[] = [
     items: [
       "Carry out the required wall and floor cutting, openings, and associated civil modifications necessary for the elevator installation.",
       "Complete the grouting and finishing of designated bolts, sill supports, indicator panels, push-button panels, and other embedded installation components as specified.",
-      "Complete building painting and finishing work, excluding the factory-finished elevator components supplied by Venus Lifts.",
+      "Complete building painting and finishing work, excluding the factory-finished elevator components supplied by Venus Lift.",
       "Arrange the required cement, sand, aggregates, and other construction materials for the agreed civil works.",
       "Provide suitable labour for the required civil modifications and structural support work.",
     ],
@@ -87,7 +87,7 @@ const responsibilityGroups: ResponsibilityGroup[] = [
     description: "Coordination and contractual obligations.",
     items: [
       "Ensure that all customer-provided civil, structural, and electrical works comply with the approved drawings, applicable regulations, and agreed project specifications.",
-      "Coordinate with Venus Lifts to resolve site-readiness issues before the scheduled installation and commissioning activities.",
+      "Coordinate with Venus Lift to resolve site-readiness issues before the scheduled installation and commissioning activities.",
       "Maintain the elevator shaft, pit, and machine room in suitable condition throughout the installation period.",
       "Accept responsibility for losses, claims, or liabilities arising from the customer's failure to fulfil agreed obligations, to the extent established under the contract and applicable law.",
     ],
@@ -105,7 +105,7 @@ const CustomerResponsibilities: React.FC = () => {
         <header className="responsibilities-header">
           <span className="responsibilities-eyebrow">
             <span className="responsibilities-eyebrow-line" />
-            VENUS LIFTS
+            Venus Lift
           </span>
 
           <h2 className="responsibilities-title">
@@ -119,7 +119,7 @@ const CustomerResponsibilities: React.FC = () => {
             works, electrical arrangements, safety measures, and other
             provisions to be coordinated by the customer in accordance
             with the approved project specifications and agreement with
-            Venus Lifts.
+            Venus Lift.
           </p>
 
           <div className="responsibilities-summary">

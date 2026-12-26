@@ -59,7 +59,7 @@ const RepairsSection: React.FC = () => {
         <div className="repairs-content">
           <span className="repairs-eyebrow">
             <span className="repairs-eyebrow-line" />
-            VENUS LIFTS
+            Venus Lift
           </span>
 
           <h2 className="repairs-heading">
@@ -73,7 +73,7 @@ const RepairsSection: React.FC = () => {
           </h3>
 
           <p className="repairs-description">
-            At Venus Lifts, we provide reliable repair solutions for elevators
+            At Venus Lift, we provide reliable repair solutions for elevators
             from various manufacturers. Our experienced technicians diagnose
             issues and repair or upgrade existing components to restore
             dependable elevator operation.

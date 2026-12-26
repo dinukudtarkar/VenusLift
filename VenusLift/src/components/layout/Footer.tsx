@@ -94,7 +94,7 @@ const Footer: React.FC = () => {
           <a
             href="#home"
             className="venus-footer-logo"
-            aria-label="Venus Lifts home"
+            aria-label="Venus Lift home"
             onClick={(event) => handleNavigation(event, "#home")}
           >
             <span className="venus-footer-logo-mark">V</span>
@@ -107,7 +107,7 @@ const Footer: React.FC = () => {
 
           <p className="venus-footer-brand-description">
             Elevating spaces with thoughtfully engineered elevator solutions.
-            Venus Lifts is committed to quality, dependable performance, and
+            Venus Lift is committed to quality, dependable performance, and
             customer satisfaction.
           </p>
 
@@ -187,7 +187,7 @@ const Footer: React.FC = () => {
       {/* COPYRIGHT */}
       <div className="venus-footer-bottom">
         <p>
-          © {currentYear} <strong>Venus Lifts.</strong> All rights reserved.
+          © {currentYear} <strong>Venus Lift.</strong> All rights reserved.
         </p>
 
         <p className="venus-footer-bottom-tagline">

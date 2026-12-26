@@ -81,7 +81,7 @@ const Services: React.FC = () => {
           </h2>
 
           <p>
-            From installation to maintenance and modernisation, Venus Lifts
+            From installation to maintenance and modernisation, Venus Lift
             delivers dependable elevator solutions focused on safety,
             performance, and lasting comfort.
           </p>
@@ -132,7 +132,7 @@ const Services: React.FC = () => {
           <a
             href="tel:+917620638530"
             className="about-btn"
-            aria-label="Call Venus Lifts"
+            aria-label="Call Venus Lift"
           >
             <svg
               className="about-btn-icon"

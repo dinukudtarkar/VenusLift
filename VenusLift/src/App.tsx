@@ -29,7 +29,23 @@ import Services from "./pages/Services.tsx";
 import FloatingCallButton from "./components/common/FloatingCallButton.tsx";
 
 const App: React.FC = () => {
-  const [loading, setLoading] = useState(true);
+  // Show the loader only on the first visit in a browser tab
+  const [loading, setLoading] = useState(() => {
+    try {
+      return !sessionStorage.getItem("loaderSeen");
+    } catch {
+      return true;
+    }
+  });
+
+  const finishLoading = () => {
+    try {
+      sessionStorage.setItem("loaderSeen", "1");
+    } catch {
+      // storage can be blocked; the loader just shows again
+    }
+    setLoading(false);
+  };
 
   useEffect(() => {
     document.body.style.overflow = loading ? "hidden" : "";
@@ -42,7 +58,7 @@ const App: React.FC = () => {
   return (
     <div className="app-container">
       {loading && (
-        <Loader2 duration={3500} onComplete={() => setLoading(false)} />
+        <Loader2 duration={1800} onComplete={finishLoading} />
       )}
 
       <Navbar />
@@ -67,7 +83,7 @@ const App: React.FC = () => {
         <section id="why-choose-us" className="scroll-section">
           <WhyChooseUs />
         </section>
-        {/* Why Choose Us */}
+        {/* Services */}
         <section id="services" className="scroll-section">
           <Services />
         </section>
@@ -147,12 +163,13 @@ const App: React.FC = () => {
           <SpecialPurposeLifts />
         </section>
 
-        {/* Footer */}
-        <section id="contact" className="scroll-section">
-          <Footer />
-        </section>
         {!loading && <FloatingCallButton />}
       </main>
+
+      {/* Footer */}
+      <div id="contact" className="scroll-section">
+        <Footer />
+      </div>
     </div>
   );
 };

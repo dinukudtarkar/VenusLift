@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/venuslift/',
+  base: '/',
   plugins: [
     babel({ presets: [reactCompilerPreset()] }), // Run compiler before React transform
     react()

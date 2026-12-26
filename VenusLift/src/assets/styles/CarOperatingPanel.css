@@ -1,13 +1,14 @@
-/* VENUS LIFTS - dark mode car operating panel + single lift simulation */
+/* Venus Lift - dark mode car operating panel + single lift simulation */
 
 .cop-section {
     --cy: #5fe3ff;
-    --fh: 50px;
+    --fh: 44px;
     /* one floor */
-    --ch: 44px;
+    --ch: 38px;
     /* cabin height */
     --btn: 30px;
     width: 100%;
+    box-sizing: border-box;
     padding: 70px 20px;
     overflow: hidden;
     background: radial-gradient(ellipse at 50% 0%, #1a2024, #0d1012 70%);
@@ -49,7 +50,7 @@
 /* selector */
 .cop-switcher {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 10px;
     margin-bottom: 30px;
 }
@@ -293,19 +294,127 @@
     background: #5a646b;
 }
 
+/* ---------- SMART TOUCH PANEL ---------- */
+.cop-panel-smart {
+    position: relative;
+    border-radius: 10px;
+    border-color: #7d878d;
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 3px),
+        linear-gradient(90deg, #4a5156, #8d969b 18%, #636b70 50%, #8d969b 82%, #4a5156);
+}
+
+/* corner screws */
+.cop-panel-smart::before,
+.cop-panel-smart::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #222 30%, #cfd6d9 40%, #555 75%);
+}
+
+.cop-panel-smart::before {
+    left: 5px;
+}
+
+.cop-panel-smart::after {
+    right: 5px;
+}
+
+.cop-panel-smart .cop-display {
+    border-radius: 8px;
+    background: linear-gradient(160deg, #262f55, #070a12 55%);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.cop-touch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+}
+
+.cop-brand {
+    color: #fff;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.cop-touch em {
+    font-style: normal;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.cop-touch-floor {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: 200;
+}
+
+.cop-touch-floor span {
+    color: var(--cy);
+    font-size: 14px;
+}
+
+.cop-touch-floor .blink {
+    animation: cop-blink .6s infinite alternate;
+}
+
+.cop-touch small {
+    width: 100%;
+    padding-top: 5px;
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    color: #8a97a5;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.cop-route {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    min-height: 38px;
+    align-content: flex-start;
+}
+
+.cop-route i {
+    padding: 3px 5px;
+    border: 1px solid #2f7f92;
+    border-radius: 5px;
+    font-style: normal;
+    font-size: 9px;
+}
+
+.cop-route i.first {
+    background: var(--cy);
+    color: #06161b;
+    font-weight: 700;
+}
+
 /* ---------- LIFT SIMULATION ---------- */
 .cop-stage {
     position: relative;
     justify-self: center;
-    padding: 6px 8px;
+    padding: 6px 26px 0;
 }
 
 .cop-bg {
     position: absolute;
-    inset: -14px -6px 0;
+    inset: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: .5;
+    opacity: .55;
 }
 
 .tw {
@@ -324,10 +433,10 @@
 }
 
 .tw-spire {
-    left: 50%;
-    top: 0;
+    left: 49%;
+    top: -12px;
     width: 1px;
-    height: 28px;
+    height: 24px;
     border: 0;
     background: rgba(95, 227, 255, .55);
 }
@@ -337,37 +446,37 @@
 }
 
 .tw-crown {
-    left: 38%;
-    right: 38%;
-    top: 28px;
-    height: 34px;
+    left: 39%;
+    right: 40%;
+    top: 12px;
+    height: 28px;
 }
 
 .tw-mid {
-    left: 26%;
-    right: 26%;
-    top: 62px;
-    height: 52px;
+    left: 29%;
+    right: 30%;
+    top: 40px;
+    height: 41px;
 }
 
 .tw-main {
-    left: 10%;
-    right: 10%;
-    top: 114px;
+    left: 11%;
+    right: 16%;
+    top: 81px;
     bottom: 0;
 }
 
 .tw-l {
-    left: -6%;
-    width: 14%;
-    top: 48%;
+    left: 0;
+    width: 11%;
+    top: 170px;
     bottom: 0;
 }
 
 .tw-r {
-    right: -6%;
+    right: 2%;
     width: 14%;
-    top: 64%;
+    top: 231px;
     bottom: 0;
 }
 
@@ -423,12 +532,12 @@
 
 .cop-shaft {
     position: relative;
-    width: 136px;
+    width: 110px;
     flex-shrink: 0;
     height: calc(8 * var(--fh));
     overflow: hidden;
     border: 1px solid #2c363b;
-    border-radius: 12px;
+    border-radius: 8px 8px 0 0;
     background: linear-gradient(180deg, rgba(20, 25, 28, .62), rgba(13, 17, 19, .62));
 }
 
@@ -479,8 +588,8 @@
 
 .cop-cabin {
     position: absolute;
-    left: 34px;
-    right: 34px;
+    left: 28px;
+    right: 28px;
     height: var(--ch);
     bottom: calc(var(--i) * var(--fh) + (var(--fh) - var(--ch)) / 2);
     transition: bottom .9s linear;
@@ -664,60 +773,66 @@
     transform: translateX(92%);
 }
 
-/* floor pills (indicators only, not controls) */
-.cop-pills {
+/* floor lamps and call buttons */
+.cop-calls {
     display: flex;
     flex-direction: column;
 }
 
-.cop-pill {
+.cop-call {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 4px;
     height: var(--fh);
-    width: 46px;
-    flex-shrink: 0;
-    position: relative;
-    color: #6d7a80;
-    font-size: 11px;
-    letter-spacing: 1px;
 }
 
-.cop-pill::before {
-    content: "";
-    position: absolute;
-    inset: 11px 0;
+.cop-lamp {
+    width: 36px;
+    height: 22px;
+    border-radius: 50%/50%;
     border: 1px solid #2c363b;
-    border-radius: 14px;
     background: #101417;
-    z-index: 0;
     transition: border-color .3s, box-shadow .3s;
 }
 
-.cop-pill {
-    z-index: 0;
-}
-
-.cop-pill>*,
-.cop-pill {
-    isolation: isolate;
-}
-
-.cop-pill.on {
-    color: var(--cy);
-}
-
-.cop-pill.on::before {
-    border-color: var(--cy);
-    box-shadow: 0 0 10px rgba(95, 227, 255, .45);
-}
-
-.cop-pill.next {
-    color: #ffb13b;
-}
-
-.cop-pill.next::before {
+.cop-lamp.called {
     border-color: #8a6a2c;
+}
+
+.cop-lamp.here {
+    border-color: var(--cy);
+    box-shadow: 0 0 10px rgba(95, 227, 255, .55);
+}
+
+.cop-updown {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 18px;
+}
+
+.cop-updown button {
+    width: 18px;
+    height: 15px;
+    padding: 0;
+    border: 1px solid #5a646b;
+    border-radius: 4px;
+    background: #2a3135;
+    color: #c5d0d4;
+    font-size: 7px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.cop-updown button:hover {
+    border-color: var(--cy);
+}
+
+.cop-updown button.lit {
+    color: #06161b;
+    background: var(--cy);
+    border-color: var(--cy);
+    box-shadow: 0 0 8px rgba(95, 227, 255, .7);
 }
 
 .cop-about {
@@ -796,14 +911,18 @@
 /* ---------- MOBILE: panel left, lift right ---------- */
 @media (max-width: 700px) {
     .cop-section {
-        --fh: 46px;
-        --ch: 40px;
+        --fh: 42px;
+        --ch: 36px;
         --btn: 25px;
         padding: 44px 10px;
     }
 
     .cop-switcher {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cop-switch-button:last-child {
+        grid-column: 1 / -1;
     }
 
     .cop-showcase {
@@ -853,7 +972,7 @@
     }
 
     .cop-stage {
-        padding: 6px 2px;
+        padding: 6px 6px 0;
     }
 
     .cop-stagebody {
@@ -861,7 +980,7 @@
     }
 
     .cop-shaft {
-        width: 100px;
+        width: 90px;
     }
 
     .cop-rail.l {
@@ -873,8 +992,8 @@
     }
 
     .cop-cabin {
-        left: 24px;
-        right: 24px;
+        left: 21px;
+        right: 21px;
     }
 
     .cop-fnum {
@@ -883,9 +1002,13 @@
         letter-spacing: 0;
     }
 
-    .cop-pill {
-        width: 34px;
-        font-size: 9px;
+    .cop-lamp {
+        width: 22px;
+        height: 16px;
+    }
+
+    .cop-touch-floor {
+        font-size: 30px;
     }
 
     .cop-led {

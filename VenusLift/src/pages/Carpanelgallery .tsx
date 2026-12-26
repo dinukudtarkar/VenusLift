@@ -20,7 +20,7 @@ interface CarPanelGalleryProps {
 const CarPanelGallery: React.FC<CarPanelGalleryProps> = ({
   title = "Car Panel Collection",
   text = "A look at our range of car operating panels, from classic steel to modern glass finishes.",
-  caption = "Venus Lifts car operating panels",
+  caption = "Venus Lift car operating panels",
 }) => {
   const [zoom, setZoom] = useState(false);
 

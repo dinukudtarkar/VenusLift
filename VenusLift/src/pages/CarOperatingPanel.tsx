@@ -10,7 +10,7 @@ import "../assets/styles/CarOperatingPanel.css";
 import cabinImage from "../assets/images/liftCabin.png";
 const CABIN_IMAGE: string = cabinImage;
 
-type PanelShape = "classic" | "pill" | "arch" | "chamfer";
+type PanelShape = "classic" | "pill" | "arch" | "chamfer" | "smart";
 
 const panelDesigns: {
   id: number;
@@ -22,6 +22,12 @@ const panelDesigns: {
   { id: 2, name: "Capsule", finish: "Rounded glass pill", shape: "pill" },
   { id: 3, name: "Arch", finish: "Arched multi-display", shape: "arch" },
   { id: 4, name: "Crystal", finish: "Cut-corner bronze", shape: "chamfer" },
+  {
+    id: 5,
+    name: "Smart Touch",
+    finish: "Touchscreen with live route",
+    shape: "smart",
+  },
 ];
 
 const floors = ["G", "1", "2", "3", "4", "5", "6", "7"]; // G = ground floor
@@ -29,37 +35,63 @@ const pad = (f: string) => (f === "G" ? "G" : f.padStart(2, "0"));
 
 const CarOperatingPanel: React.FC = () => {
   const [panel, setPanel] = useState(panelDesigns[0]);
-  const [currentFloor, setCurrentFloor] = useState("G");
-  const [targetFloor, setTargetFloor] = useState("G");
+  const [idx, setIdx] = useState(0); // floor the cabin is at (0 = ground)
+  const [dir, setDir] = useState<1 | -1>(1);
   const [moving, setMoving] = useState(false);
   const [doorsOpen, setDoorsOpen] = useState(true);
+  const [carCalls, setCarCalls] = useState<number[]>([]); // buttons in the cabin
+  const [upCalls, setUpCalls] = useState<number[]>([]); // ▲ buttons on floors
+  const [downCalls, setDownCalls] = useState<number[]>([]); // ▼ buttons on floors
   const [lightOn, setLightOn] = useState(true);
   const [fanOn, setFanOn] = useState(false);
   const [alarmOn, setAlarmOn] = useState(false);
   const [callOn, setCallOn] = useState(false);
 
-  const idx = floors.indexOf(currentFloor);
-  const goingUp = floors.indexOf(targetFloor) > idx;
+  const currentFloor = floors[idx];
+  const goingUp = dir === 1;
+  const pending = [...carCalls, ...upCalls, ...downCalls];
+  const hasWork = pending.some((i) => i !== idx);
+  const ahead = pending.some((i) => (dir === 1 ? i > idx : i < idx));
+  // Stop for a cabin button, a call in the same direction, or the last call that way
+  const stopHere =
+    carCalls.includes(idx) ||
+    (dir === 1 ? upCalls : downCalls).includes(idx) ||
+    !ahead;
 
   // Travel one floor at a time. Doors open only after the cabin has fully stopped.
   useEffect(() => {
     if (!moving) return;
-    const t = floors.indexOf(targetFloor);
-    if (idx === t) {
-      const stop = window.setTimeout(() => {
+    const timer = window.setTimeout(
+      () => {
+        if (!stopHere) {
+          setIdx((i) => i + dir);
+          return;
+        }
+        const without = (list: number[]) => list.filter((i) => i !== idx);
+        setCarCalls(without);
+        if (dir === 1 || !ahead) setUpCalls(without);
+        if (dir === -1 || !ahead) setDownCalls(without);
         setMoving(false);
         setDoorsOpen(true);
-      }, 950);
-      return () => window.clearTimeout(stop);
-    }
-    const timer = window.setTimeout(
-      () => setCurrentFloor(floors[idx < t ? idx + 1 : idx - 1]),
-      900,
+      },
+      stopHere ? 950 : 900,
     );
     return () => window.clearTimeout(timer);
-  }, [moving, idx, targetFloor]);
+  }, [moving, idx, dir, stopHere, ahead]);
 
-  // Doors stay open while the lift is stopped; they close only when it starts moving.
+  // While stopped with calls waiting: hold the doors, close them, then move.
+  useEffect(() => {
+    if (moving || !hasWork) return;
+    const timer = window.setTimeout(
+      () => {
+        setDir(ahead ? dir : dir === 1 ? -1 : 1);
+        setDoorsOpen(false);
+        setMoving(true);
+      },
+      doorsOpen ? 2200 : 900,
+    );
+    return () => window.clearTimeout(timer);
+  }, [moving, hasWork, ahead, dir, doorsOpen]);
 
   // Emergency call resets after 4 seconds
   useEffect(() => {
@@ -68,31 +100,54 @@ const CarOperatingPanel: React.FC = () => {
     return () => window.clearTimeout(timer);
   }, [callOn]);
 
-  const goToFloor = (floor: string) => {
-    if (moving) return;
-    setTargetFloor(floor);
-    if (floor === currentFloor) {
+  // A press at the floor where the lift is waiting just opens the doors
+  const addCall = (
+    setCalls: React.Dispatch<React.SetStateAction<number[]>>,
+    floor: number,
+  ) => {
+    if (!moving && floor === idx) {
       setDoorsOpen(true);
       return;
     }
-    setDoorsOpen(false);
-    setMoving(true);
+    setCalls((list) => (list.includes(floor) ? list : [...list, floor]));
   };
 
-  // Auto mode: when idle for a few seconds the lift visits a random floor.
-  // Pressing any panel button restarts the wait; an active alarm pauses it.
+  // Auto mode: when idle for a few seconds, a few random calls come in.
   useEffect(() => {
-    if (moving || alarmOn) return;
+    if (moving || hasWork || alarmOn) return;
     const timer = window.setTimeout(
       () => {
-        const others = floors.filter((f) => f !== currentFloor);
-        goToFloor(others[Math.floor(Math.random() * others.length)]);
+        const others = floors
+          .map((_, i) => i)
+          .filter((i) => i !== idx)
+          .sort(() => Math.random() - 0.5);
+        setCarCalls(others.slice(0, 3));
       },
       4500 + Math.random() * 2500,
     );
     return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [moving, alarmOn, currentFloor, targetFloor, doorsOpen]);
+  }, [moving, hasWork, alarmOn, idx, doorsOpen]);
+
+  // Order in which the lift will serve the waiting calls (shown on Smart Touch)
+  const route = (() => {
+    const all = floors.map((_, i) => i);
+    const up = (i: number) => carCalls.includes(i) || upCalls.includes(i);
+    const down = (i: number) => carCalls.includes(i) || downCalls.includes(i);
+    const reversed = [...all].reverse();
+    const order =
+      dir === 1
+        ? [
+            ...all.filter((i) => i > idx && up(i)),
+            ...reversed.filter(down),
+            ...all.filter((i) => i < idx && up(i)),
+          ]
+        : [
+            ...reversed.filter((i) => i < idx && down(i)),
+            ...all.filter(up),
+            ...reversed.filter((i) => i > idx && down(i)),
+          ];
+    return [...new Set(order)].filter((i) => i !== idx);
+  })();
 
   const status = alarmOn
     ? "ALARM ACTIVE"
@@ -139,7 +194,25 @@ const CarOperatingPanel: React.FC = () => {
           <div className="cop-panel-shell">
             <div className={`cop-panel cop-panel-${panel.shape}`}>
               <div className="cop-display">
-                {panel.shape === "arch" ? (
+                {panel.shape === "smart" ? (
+                  <div className="cop-touch">
+                    <b className="cop-brand">VENUS</b>
+                    <em>{status}</em>
+                    <div className="cop-touch-floor">
+                      <span className={moving ? "blink" : ""}>{dirIcon}</span>
+                      {currentFloor}
+                    </div>
+                    <small>WILL STOP AT</small>
+                    <div className="cop-route">
+                      {route.length === 0 && <i>--</i>}
+                      {route.slice(0, 4).map((i, n) => (
+                        <i key={i} className={n === 0 ? "first" : ""}>
+                          {pad(floors[i])}
+                        </i>
+                      ))}
+                    </div>
+                  </div>
+                ) : panel.shape === "arch" ? (
                   <div className="cop-multi">
                     {[...floors].reverse().map((f) => (
                       <div key={f} className={f === currentFloor ? "on" : ""}>
@@ -159,13 +232,13 @@ const CarOperatingPanel: React.FC = () => {
               </div>
 
               <div className="cop-floor-grid">
-                {floors.map((f) => (
+                {floors.map((f, i) => (
                   <button
                     key={f}
                     type="button"
-                    className={`cop-btn ${targetFloor === f ? "lit" : ""}`}
-                    onClick={() => goToFloor(f)}
-                    disabled={moving}
+                    className={`cop-btn ${carCalls.includes(i) ? "lit" : ""}`}
+                    onClick={() => addCall(setCarCalls, i)}
+                    aria-pressed={carCalls.includes(i)}
                     aria-label={
                       f === "G" ? "Go to ground floor" : `Go to floor ${f}`
                     }
@@ -323,15 +396,46 @@ const CarOperatingPanel: React.FC = () => {
                 </div>
               </div>
 
-              <div className="cop-pills">
-                {[...floors].reverse().map((f) => (
-                  <span
-                    key={f}
-                    className={`cop-pill ${f === currentFloor ? "on" : ""} ${f === targetFloor && moving ? "next" : ""}`}
-                  >
-                    {pad(f)}
-                  </span>
-                ))}
+              {/* Call buttons on each floor */}
+              <div className="cop-calls">
+                {floors
+                  .map((f, i) => (
+                    <div key={f} className="cop-call">
+                      <span
+                        className={`cop-lamp ${
+                          i === idx
+                            ? "here"
+                            : pending.includes(i)
+                              ? "called"
+                              : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="cop-updown">
+                        {i < floors.length - 1 && (
+                          <button
+                            type="button"
+                            className={upCalls.includes(i) ? "lit" : ""}
+                            onClick={() => addCall(setUpCalls, i)}
+                            aria-label={`Call lift to go up from ${f === "G" ? "ground floor" : `floor ${f}`}`}
+                          >
+                            ▲
+                          </button>
+                        )}
+                        {i > 0 && (
+                          <button
+                            type="button"
+                            className={downCalls.includes(i) ? "lit" : ""}
+                            onClick={() => addCall(setDownCalls, i)}
+                            aria-label={`Call lift to go down from floor ${f}`}
+                          >
+                            ▼
+                          </button>
+                        )}
+                      </span>
+                    </div>
+                  ))
+                  .reverse()}
               </div>
             </div>
           </div>
@@ -341,11 +445,11 @@ const CarOperatingPanel: React.FC = () => {
           <span />
           <p>
             A car operating panel is the one part of a lift every passenger
-            touches. Each Venus Lifts panel pairs a clear floor display with
+            touches. Each Venus Lift panel pairs a clear floor display with
             responsive floor, door, light, fan, alarm and emergency-call
-            buttons, in four shapes: classic rectangle, rounded capsule, arched
-            multi-display and cut-corner bronze. Pick the shape and finish that
-            suit your cabin interior.
+            buttons, in five designs: classic rectangle, rounded capsule, arched
+            multi-display, cut-corner bronze and smart touchscreen. Pick the
+            shape and finish that suit your cabin interior.
           </p>
         </div>
 

@@ -30,7 +30,7 @@ const AMCSection: React.FC = () => {
         <div className="amc-content">
           <span className="amc-eyebrow">
             <span className="amc-eyebrow-line" />
-            VENUS LIFTS
+            Venus Lift
           </span>
 
           <h2 className="amc-heading">
@@ -44,7 +44,7 @@ const AMCSection: React.FC = () => {
           </h3>
 
           <p className="amc-description">
-            At Venus Lifts, we provide dependable elevator maintenance
+            At Venus Lift, we provide dependable elevator maintenance
             solutions designed to keep your lifts operating safely,
             smoothly, and efficiently. Our experienced service team
             delivers quality maintenance at reasonable costs without

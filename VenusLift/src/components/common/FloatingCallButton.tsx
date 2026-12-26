@@ -10,8 +10,8 @@ const FloatingCallButton: React.FC = () => {
     <a
       href={`tel:${phoneNumber}`}
       className="floating-call-button"
-      aria-label={`Call Venus Lifts at ${displayNumber}`}
-      title="Call Venus Lifts"
+      aria-label={`Call Venus Lift at ${displayNumber}`}
+      title="Call Venus Lift"
     >
       <span className="floating-call-icon" aria-hidden="true">
         <svg

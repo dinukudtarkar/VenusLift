@@ -28,9 +28,9 @@ const SpecialPurposeLifts: React.FC<SpecialPurposeLiftsProps> = ({
       title: "CAR",
       subtitle: "LIFTS",
       description:
-        "Venus Lifts provides specialised car lift solutions for buildings where vehicles need to move safely and efficiently between floors. Designed for automotive showrooms, parking facilities, residential complexes and commercial spaces, our car lifts help optimise space while offering convenient vehicle transportation.",
+        "Venus Lift provides specialised car lift solutions for buildings where vehicles need to move safely and efficiently between floors. Designed for automotive showrooms, parking facilities, residential complexes and commercial spaces, our car lifts help optimise space while offering convenient vehicle transportation.",
       image: carLiftImage,
-      imageAlt: "Car lift system by Venus Lifts",
+      imageAlt: "Car lift system by Venus Lift",
       features: [
         "Vehicle Transportation Between Floors",
         "Space-Efficient Parking Solutions",
@@ -42,9 +42,9 @@ const SpecialPurposeLifts: React.FC<SpecialPurposeLiftsProps> = ({
       title: "HOSPITAL",
       subtitle: "LIFTS",
       description:
-        "Venus Lifts offers hospital lift solutions designed to support the movement of patients, hospital beds, stretchers, medical equipment and healthcare personnel. With spacious cabin options and carefully planned access, these elevators help facilitate smooth movement throughout healthcare facilities.",
+        "Venus Lift offers hospital lift solutions designed to support the movement of patients, hospital beds, stretchers, medical equipment and healthcare personnel. With spacious cabin options and carefully planned access, these elevators help facilitate smooth movement throughout healthcare facilities.",
       image: hospitalLiftImage,
-      imageAlt: "Hospital lift system by Venus Lifts",
+      imageAlt: "Hospital lift system by Venus Lift",
       features: [
         "Spacious Cabins for Beds and Stretchers",
         "Smooth and Controlled Travel",
@@ -59,7 +59,7 @@ const SpecialPurposeLifts: React.FC<SpecialPurposeLiftsProps> = ({
       <div className="special-lifts-header">
         <span className="special-lifts-eyebrow">
           <span />
-          VENUS LIFTS
+          Venus Lift
           <span />
         </span>
 
@@ -95,7 +95,7 @@ const SpecialPurposeLifts: React.FC<SpecialPurposeLiftsProps> = ({
                 <div className="special-lift-image-badge">
                   <span>{lift.number}</span>
                   <span className="special-lift-badge-line" />
-                  <span>VENUS LIFTS</span>
+                  <span>Venus Lift</span>
                 </div>
               </div>
 

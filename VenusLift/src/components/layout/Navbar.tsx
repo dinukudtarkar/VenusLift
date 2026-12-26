@@ -61,7 +61,7 @@ const Navbar: React.FC = () => {
           href="#home"
           className="navbar-brand"
           onClick={(event) => handleNavigation(event, "home")}
-          aria-label="Venus Lifts home"
+          aria-label="Venus Lift home"
         >
           <svg
             className="brand-icon"
@@ -75,7 +75,7 @@ const Navbar: React.FC = () => {
           </svg>
 
           <div className="brand-text">
-            <span className="brand-title">VENUS LIFTS</span>
+            <span className="brand-title">Venus Lift</span>
             <span className="brand-subtitle">
               ELEVATING SAFETY. DELIVERING TRUST.
             </span>
@@ -241,7 +241,7 @@ const Navbar: React.FC = () => {
             className="mobile-contact-btn"
             onClick={closeMenu}
           >
-            Call Venus Lifts
+            Call Venus Lift
           </a>
         </nav>
 

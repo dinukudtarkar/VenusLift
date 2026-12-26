@@ -17,7 +17,7 @@ const MRLGearlessElevators: React.FC<MRLGearlessElevatorsProps> = ({
           <div className="mrl-image-wrapper">
             <img
               src={image}
-              alt="Venus Lifts machine-room-less gearless elevator system"
+              alt="Venus Lift machine-room-less gearless elevator system"
               className="mrl-image"
               loading="lazy"
             />
@@ -36,7 +36,7 @@ const MRLGearlessElevators: React.FC<MRLGearlessElevatorsProps> = ({
 
           <div className="mrl-image-bottom">
             <span className="mrl-bottom-icon">V</span>
-            <span>ENGINEERED BY VENUS LIFTS</span>
+            <span>ENGINEERED BY Venus Lift</span>
           </div>
         </div>
 
@@ -44,7 +44,7 @@ const MRLGearlessElevators: React.FC<MRLGearlessElevatorsProps> = ({
         <div className="mrl-content">
           <div className="mrl-eyebrow">
             <span />
-            VENUS LIFTS
+            Venus Lift
           </div>
 
           <h2 className="mrl-title">

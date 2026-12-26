@@ -43,7 +43,7 @@ const CabinsSection: React.FC = () => {
         <div className="cabins-content">
           <div className="cabins-eyebrow">
             <span className="cabins-eyebrow-line" />
-            VENUS LIFTS
+            Venus Lift
           </div>
 
           <h2 className="cabins-heading">
@@ -52,7 +52,7 @@ const CabinsSection: React.FC = () => {
           </h2>
 
           <p className="cabins-description">
-            At Venus Lifts, we offer a diverse range of elevator cabins
+            At Venus Lift, we offer a diverse range of elevator cabins
             designed to combine aesthetics, comfort, and functionality.
             Choose from a variety of colours, materials, and finishes
             to complement your building's architecture and personal style.
@@ -96,7 +96,7 @@ const CabinsSection: React.FC = () => {
           <div className="cabins-image-frame">
             <img
               src={cabinImage}
-              alt="Premium elevator cabin interior by Venus Lifts"
+              alt="Premium elevator cabin interior by Venus Lift"
               className="cabins-image"
               loading="lazy"
             />
